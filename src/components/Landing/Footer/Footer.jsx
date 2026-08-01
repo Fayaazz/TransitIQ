@@ -1,157 +1,174 @@
 "use client";
 
+import { Badge } from "@/components/UI/Badge";
+import {
+  footerSections,
+  contact,
+  technologies,
+} from "./data";
+
 export default function Footer() {
+  const handleNavigation = (href) => {
+    if (href.startsWith("#")) {
+      const id = href.replace("#", "");
 
-  const scrollToSection = (id) => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({
+          behavior: "smooth",
+        });
 
-    document
-      .getElementById(id)
-      ?.scrollIntoView({
-        behavior: "smooth",
-      });
+      return;
+    }
 
+    window.location.href = href;
   };
 
   return (
+    <footer className="border-t border-white/10 bg-[#020617]">
 
-    <footer
-      id="footer"
-      className="border-t border-white/10 bg-[#020617]"
-    >
+      <div className="mx-auto max-w-7xl px-6 py-20">
 
-      <div className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid gap-12 lg:grid-cols-4">
 
-        <div className="grid gap-10 md:grid-cols-3">
-
-          {/* Logo */}
+          {/* Brand */}
 
           <div>
 
             <h2 className="text-3xl font-bold text-white">
-
               Transit
-
-              <span className="text-blue-500">
-
-                IQ
-
-              </span>
-
+              <span className="text-blue-500">IQ</span>
             </h2>
 
-            <p className="mt-4 text-gray-400">
+            <p className="mt-5 text-lg font-medium text-white">
+              Know your ride.
+              <br />
+              Plan your time.
+            </p>
 
-              Smart College Bus Tracking System powered by
-              AI and GPS technology.
-
+            <p className="mt-5 leading-8 text-gray-400">
+              Intelligent transportation platform for educational
+              institutions. Built with clean architecture,
+              modern technologies and a long-term vision.
             </p>
 
           </div>
 
-          {/* Quick Links */}
+          {/* Dynamic Footer Sections */}
 
-          <div>
+          {footerSections.map((section) => (
 
-            <h3 className="mb-4 font-semibold text-white">
+            <div key={section.title}>
 
-              Quick Links
+              <h3 className="mb-5 text-lg font-semibold text-white">
+                {section.title}
+              </h3>
 
-            </h3>
+              <ul className="space-y-4">
 
-            <ul className="space-y-3 text-gray-400">
+                {section.links.map((link) => {
 
-              <li>
+                  const Icon = link.icon;
 
-                <button
-                  onClick={() => scrollToSection("home")}
-                  className="transition hover:text-white"
-                >
+                  return (
 
-                  Home
+                    <li key={link.label}>
 
-                </button>
+                      <button
+                        onClick={() => handleNavigation(link.href)}
+                        className="flex items-center gap-3 text-gray-400 transition hover:text-white"
+                      >
+                        <Icon size={18} />
 
-              </li>
+                        {link.label}
 
-              <li>
+                      </button>
 
-                <button
-                  onClick={() => scrollToSection("features")}
-                  className="transition hover:text-white"
-                >
+                    </li>
 
-                  Features
+                  );
 
-                </button>
+                })}
 
-              </li>
+              </ul>
 
-              <li>
+            </div>
 
-                <button
-                  onClick={() => scrollToSection("tracking")}
-                  className="transition hover:text-white"
-                >
-
-                  Live Tracking
-
-                </button>
-
-              </li>
-
-              <li>
-
-                <button
-                  onClick={() => window.location.href="/login"}
-                  className="transition hover:text-white"
-                >
-
-                  Dashboard Login
-
-                </button>
-
-              </li>
-
-            </ul>
-
-          </div>
+          ))}
 
           {/* Contact */}
 
           <div>
 
-            <h3 className="mb-4 font-semibold text-white">
-
+            <h3 className="mb-5 text-lg font-semibold text-white">
               Contact
-
             </h3>
 
-            <p className="text-gray-400">
+            <div className="space-y-4">
 
-              📧 transitiq@gmail.com
+              {contact.map((item) => {
 
-            </p>
+                const Icon = item.icon;
 
-            <p className="mt-2 text-gray-400">
+                return (
 
-              📍 Kerala, India
+                  <div
+                    key={item.value}
+                    className="flex items-center gap-3 text-gray-400"
+                  >
 
-            </p>
+                    <Icon size={18} />
+
+                    {item.value}
+
+                  </div>
+
+                );
+
+              })}
+
+            </div>
+
+            <div className="mt-8">
+
+              <p className="mb-4 text-white font-medium">
+                Built With
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+
+                {technologies.map((tech) => (
+
+                  <Badge key={tech}>
+                    {tech}
+                  </Badge>
+
+                ))}
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-center text-gray-500">
+        {/* Bottom */}
 
-          © 2026 TransitIQ. All Rights Reserved.
+        <div className="mt-16 border-t border-white/10 pt-8 text-center">
+
+          <p className="text-gray-400">
+            © 2026 TransitIQ. All rights reserved.
+          </p>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Built with ❤️ in India using Next.js, React, Tailwind CSS and Firebase.
+          </p>
 
         </div>
 
       </div>
 
     </footer>
-
   );
-
 }
