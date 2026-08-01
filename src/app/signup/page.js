@@ -22,14 +22,13 @@ export default function SignupPage() {
   const [department, setDepartment] = useState("");
 
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] =
-    useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [showPassword, setShowPassword] =
-    useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const [message, setMessage] = useState("");
 
+  // Generate Random Parent Password
   const generateParentPassword = () => {
     const chars =
       "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -46,6 +45,7 @@ export default function SignupPage() {
   };
 
   const handleSignup = () => {
+
     setMessage("");
 
     if (
@@ -70,8 +70,6 @@ export default function SignupPage() {
         localStorage.getItem("transitUsers")
       ) || [];
 
-    // Generate IDs
-
     const studentCount =
       users.filter(
         (u) => u.role === "student"
@@ -83,12 +81,8 @@ export default function SignupPage() {
       ).length + 1;
 
     let userId = "";
-
     let parentId = "";
-
-    let parentPassword = "";
-
-    if (role === "student") {
+    let parentPassword = "";    if (role === "student") {
 
       userId =
         "STU" +
@@ -118,34 +112,85 @@ export default function SignupPage() {
       return;
     }
 
-    users.push({
+    if (role === "student") {
 
-      role,
+      // Student Account
+      users.push({
 
-      name,
+        role: "student",
 
-      email,
+        name,
 
-      phone,
+        email,
 
-      department,
+        phone,
 
-      userId,
+        department,
 
-      password,
+        userId,
 
-      parentId,
+        password,
 
-      parentPassword,
+        parentId,
 
-      parentPasswordChanged: false,
+        assignedBus: "",
 
-    });
+      });
+
+      // Parent Account
+      users.push({
+
+        role: "parent",
+
+        name: `${name}'s Parent`,
+
+        email: "",
+
+        phone: "",
+
+        department: "",
+
+        userId: parentId,
+
+        password: parentPassword,
+
+        studentId: userId,
+
+        parentPasswordChanged: false,
+
+      });
+
+    } else {
+
+      // Driver Account
+      users.push({
+
+        role: "driver",
+
+        name,
+
+        email,
+
+        phone,
+
+        department,
+
+        userId,
+
+        password,
+
+        assignedBus: "",
+
+      });
+
+    }
 
     localStorage.setItem(
       "transitUsers",
       JSON.stringify(users)
-    );    if (role === "student") {
+    );
+
+    if (role === "student") {
 
       alert(
 
@@ -169,9 +214,7 @@ Temporary Password : ${parentPassword}
 
 ━━━━━━━━━━━━━━━━━━━━━━
 
-⚠ Please share the Parent ID and Temporary Password with your parent.
-
-The parent will be asked to change the password during their first login.`
+Please share the Parent ID and Temporary Password with your parent.`
 
       );
 
@@ -191,42 +234,31 @@ Password : ${password}`
 
     router.push("/login");
 
-  };
-
-  return (
+  };  return (
 
     <main className="min-h-screen bg-[#030712] flex items-center justify-center px-6 text-white">
 
       <Link
         href="/login"
-        className="absolute top-8 left-8 flex items-center gap-2 text-gray-400 hover:text-white"
+        className="absolute top-8 left-8 flex items-center gap-2 text-gray-400 hover:text-white transition"
       >
         <ArrowLeft size={20} />
         Back
       </Link>
 
-      <div className="w-full max-w-xl rounded-3xl bg-[#111827] border border-white/10 p-10">
+      <div className="w-full max-w-xl rounded-3xl border border-white/10 bg-[#111827] p-10">
 
-        <h1 className="text-5xl font-bold text-center">
-
-          Create
-
-          <span className="text-blue-500">
-            {" "}
-            Account
-          </span>
-
+        <h1 className="text-center text-5xl font-bold">
+          Create <span className="text-blue-500">Account</span>
         </h1>
 
-        <p className="text-center text-gray-400 mt-3">
-
+        <p className="mt-3 text-center text-gray-400">
           Register to TransitIQ
-
         </p>
 
-        {/* Role */}
+        {/* Role Selector */}
 
-        <div className="flex mt-8 rounded-2xl overflow-hidden bg-[#1F2937]">
+        <div className="mt-8 flex overflow-hidden rounded-2xl bg-[#1F2937]">
 
           <button
             onClick={() => setRole("student")}
@@ -237,9 +269,7 @@ Password : ${password}`
             }`}
           >
 
-            <GraduationCap
-              className="mx-auto mb-2"
-            />
+            <GraduationCap className="mx-auto mb-2" />
 
             Student
 
@@ -254,9 +284,7 @@ Password : ${password}`
             }`}
           >
 
-            <Bus
-              className="mx-auto mb-2"
-            />
+            <Bus className="mx-auto mb-2" />
 
             Driver
 
@@ -264,39 +292,39 @@ Password : ${password}`
 
         </div>
 
+        {/* Form */}
+
         <input
-          className="w-full mt-6 bg-[#1F2937] rounded-xl p-4 outline-none"
+          className="mt-6 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
           placeholder="Full Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
 
         <input
-          className="w-full mt-4 bg-[#1F2937] rounded-xl p-4 outline-none"
+          className="mt-4 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
           placeholder="Email Address"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
-          className="w-full mt-4 bg-[#1F2937] rounded-xl p-4 outline-none"
+          className="mt-4 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
           placeholder="Phone Number"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
         />
 
         <input
-          className="w-full mt-4 bg-[#1F2937] rounded-xl p-4 outline-none"
+          className="mt-4 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
           placeholder="Department"
           value={department}
           onChange={(e) => setDepartment(e.target.value)}
-        />
-
-        <div className="relative">
+        />        <div className="relative">
 
           <input
             type={showPassword ? "text" : "password"}
-            className="w-full mt-4 bg-[#1F2937] rounded-xl p-4 outline-none"
+            className="mt-4 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -307,7 +335,7 @@ Password : ${password}`
             onClick={() =>
               setShowPassword(!showPassword)
             }
-            className="absolute right-5 top-8"
+            className="absolute right-5 top-8 text-gray-400 hover:text-white"
           >
             {showPassword ? (
               <EyeOff />
@@ -316,9 +344,11 @@ Password : ${password}`
             )}
           </button>
 
-        </div>        <input
+        </div>
+
+        <input
           type={showPassword ? "text" : "password"}
-          className="w-full mt-4 bg-[#1F2937] rounded-xl p-4 outline-none"
+          className="mt-4 w-full rounded-xl bg-[#1F2937] p-4 outline-none"
           placeholder="Confirm Password"
           value={confirmPassword}
           onChange={(e) =>
@@ -327,75 +357,91 @@ Password : ${password}`
         />
 
         {message && (
-          <p className="text-red-500 mt-4 text-center">
+
+          <p className="mt-4 text-center text-red-500">
+
             {message}
+
           </p>
+
         )}
 
         <button
           onClick={handleSignup}
-          className={`w-full mt-8 rounded-xl py-4 text-lg font-semibold transition ${
+          className={`mt-8 w-full rounded-xl py-4 text-lg font-semibold transition ${
             role === "student"
               ? "bg-blue-600 hover:bg-blue-700"
               : "bg-orange-600 hover:bg-orange-700"
           }`}
         >
+
           Create Account
+
         </button>
 
-        <div className="text-center mt-6">
+        <div className="mt-6 text-center">
 
           <p className="text-gray-400">
+
             Already have an account?
+
           </p>
 
           <Link
             href="/login"
-            className="text-blue-500 font-semibold hover:text-blue-400"
+            className="font-semibold text-blue-500 hover:text-blue-400"
           >
+
             Login
+
           </Link>
 
-        </div>
+        </div>        <div className="mt-8 rounded-2xl border border-white/10 bg-[#1F2937] p-5">
 
-        <div className="mt-8 rounded-2xl bg-[#1F2937] border border-white/10 p-5">
-
-          <h3 className="font-semibold mb-3">
+          <h3 className="mb-3 font-semibold">
             Account Information
           </h3>
 
           {role === "student" ? (
 
-            <ul className="text-sm text-gray-400 space-y-2">
+            <ul className="space-y-2 text-sm text-gray-400">
 
               <li>
                 • A Student ID will be generated automatically.
               </li>
 
               <li>
-                • A linked Parent ID will also be generated.
+                • A Parent account will also be created automatically.
               </li>
 
               <li>
-                • A temporary Parent Password will be created automatically.
+                • A Parent ID and Temporary Password will be generated.
               </li>
 
               <li>
-                • The parent must change the password after the first login.
+                • Parents must change their password after the first login.
+              </li>
+
+              <li>
+                • Bus assignment will be done later by the Administrator.
               </li>
 
             </ul>
 
           ) : (
 
-            <ul className="text-sm text-gray-400 space-y-2">
+            <ul className="space-y-2 text-sm text-gray-400">
 
               <li>
-                • Driver accounts are normally created by the administrator.
+                • Driver ID is generated automatically.
               </li>
 
               <li>
-                • This signup is for demonstration purposes.
+                • Bus assignment is done by the Administrator.
+              </li>
+
+              <li>
+                • Drivers can start live GPS tracking after login.
               </li>
 
             </ul>
@@ -409,4 +455,5 @@ Password : ${password}`
     </main>
 
   );
+
 }

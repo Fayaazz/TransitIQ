@@ -122,7 +122,7 @@ export default function DriverDashboard() {
                 "KL-07 AB 1234",
 
               route:
-                "ICET ↔ Muvattupuzha",
+                "Thodupuzha ↔ ICET",
 
               eta:
                 "7 Min",
@@ -189,7 +189,7 @@ export default function DriverDashboard() {
           "KL-07 AB 1234",
 
         route:
-          "ICET ↔ Muvattupuzha",
+          "Thodupuzha ↔ ICET",
 
       }
 
@@ -384,7 +384,7 @@ export default function DriverDashboard() {
                   🛣 Route :
                   <span className="font-semibold ml-2">
 
-                    ICET ↔ Muvattupuzha
+                    Thodupuzha ↔ ICET
 
                   </span>
 
@@ -639,7 +639,7 @@ export default function DriverDashboard() {
                 <p>
 
                   📍 Route :
-                  ICET ↔ Muvattupuzha
+                  Thodupuzha ↔ ICET
 
                 </p>
 
