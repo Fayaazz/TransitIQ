@@ -1,29 +1,49 @@
 import {
   signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signOut,
-  sendPasswordResetEmail,
   onAuthStateChanged,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 
 import { auth } from "./firebaseService";
 
-// Login
-export const login = (email, password) =>
-  signInWithEmailAndPassword(auth, email, password);
+/**
+ * Login
+ */
+export async function login(email, password) {
+  const userCredential = await signInWithEmailAndPassword(
+    auth,
+    email,
+    password
+  );
 
-// Register
-export const register = (email, password) =>
-  createUserWithEmailAndPassword(auth, email, password);
+  return userCredential.user;
+}
 
-// Logout
-export const logout = () =>
-  signOut(auth);
+/**
+ * Logout
+ */
+export async function logout() {
+  await signOut(auth);
+}
 
-// Reset Password
-export const resetPassword = (email) =>
-  sendPasswordResetEmail(auth, email);
+/**
+ * Listen to authentication state
+ */
+export function subscribeToAuth(callback) {
+  return onAuthStateChanged(auth, callback);
+}
 
-// Listen for Authentication Changes
-export const subscribeToAuth = (callback) =>
-  onAuthStateChanged(auth, callback);
+/**
+ * Get currently signed-in user
+ */
+export function getCurrentUser() {
+  return auth.currentUser;
+}
+
+/**
+ * Send password reset email
+ */
+export async function resetPassword(email) {
+  await sendPasswordResetEmail(auth, email);
+}
